@@ -2,7 +2,7 @@ const mediaFiles = {"E-001": "e001-drinks.jpeg", "E-003": "e003-jacket.jpeg", "E
 function mediaPreview(id){ if(id==='E-012') return `<video class="archive-media" controls playsinline preload="metadata" src="assets/videos/e012-final-video.mp4"></video><a class="media-link" href="assets/videos/e012-final-video.mp4">直接打开视频</a>`; const file=mediaFiles[id]; return file ? `<img class="archive-media" src="assets/photos/${file}" alt="剧情证据 ${id}" loading="lazy">` : `<div class="meta">TEXT RECORD / 文字档案</div>`; }
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
-const state = {reviewed:JSON.parse(localStorage.getItem('de_reviewed')||'[]'), opened:JSON.parse(localStorage.getItem('de_opened')||'[]'), phone:'hanjin', phoneTab:'messages', clue:false, choice:''};
+const state = {reviewed:JSON.parse(localStorage.getItem('de_reviewed')||'[]'), opened:JSON.parse(localStorage.getItem('de_opened')||'[]'), phone:'hanjin', phoneTab:'lock', clue:false, choice:''};
 const evidence = [
  ['E-001','Two Drinks','两杯饮料','一张拍摄于深夜的桌面照片。杯壁上的水珠已经干了一半，照片边缘出现了两只不同的袖口。','23:16 · BACKSTAGE CAFE','初始线索'],
  ['E-002','Unread Message','未读消息','角色 C的聊天列表里留着一条未读消息。发送者没有备注姓名，预览内容只有：“你还没回去？”','23:21 · MESSAGE CACHE','待交叉验证'],
@@ -38,7 +38,8 @@ function openPanel(key){
  if(key==='devices')openDevices();
  if(key==='report')openReport();
 }
-function openDevices(){openWindow('Personal Devices',`<div class="section-tag">LOCAL DEVICE BACKUPS / 3 USERS</div><h3>Personal Devices</h3><p class="subline">选择一台设备，查看其中保留下来的私人记录。</p><div class="phone-tabs">${[['hanjin','角色 C'],['dohun','角色 A'],['kyungmin','角色 B']].map(([id,n])=>`<button class="${state.phone===id?'active':''}" data-phone="${id}">${n}</button>`).join('')}</div><div class="phone-shell"><div class="phone-notch"></div><div class="phone-status"><span>23:48</span><span>●●●  ▰</span></div><div class="phone-title">${({hanjin:'Subject C’s iPhone',dohun:'Subject A’s iPhone',kyungmin:'Subject B’s iPhone'})[state.phone]}</div><div class="phone-hint">BACKUP RESTORED · FICTIONAL DEVICE</div><div class="phone-tabs">${[['messages','Messages'],['gallery','Gallery'],['notes','Notes'],['calendar','Calendar']].map(([id,n])=>`<button class="${state.phoneTab===id?'active':''}" data-phone-tab="${id}">${n}</button>`).join('')}</div>${phoneContent()}</div>`)}
+const phoneApps=[['messages','💬','信息'],['gallery','🌄','照片'],['notes','📝','备忘录'],['calendar','📅','日历'],['files','📁','文件'],['recent','🗑️','最近删除']];
+function openDevices(){const who=state.phone, tab=state.phoneTab, name=({hanjin:'C',dohun:'A',kyungmin:'B'})[who];const locked=tab==='lock',home=tab==='home';let body='';if(locked){body=`<div class="ios-lock"><small>BACKUP DEVICE · SUBJECT ${name}</small><div class="ios-clock">23:48</div><p>12月7日 · 星期一</p><button class="ios-notice" data-phone-tab="messages">💬 信息 <small>现在</small><br>有一条保留的消息记录</button><button class="ios-unlock" data-phone-tab="home">向上轻触解锁 ↑</button></div>`}else if(home){body=`<div class="ios-home"><div class="ios-widget"><small>12月7日 · 星期一</small><strong>23:40</strong><span>无标题事件</span></div><div class="ios-grid">${phoneApps.map(([id,icon,label])=>`<button data-phone-tab="${id}"><span>${icon}</span>${label}</button>`).join('')}</div><div class="ios-dock">${phoneApps.slice(0,4).map(([id,icon,label])=>`<button aria-label="${label}" data-phone-tab="${id}">${icon}</button>`).join('')}</div></div>`}else{let content=tab==='files'?`<div class="phone-item"><b>本机归档</b><p>共享行程记录</p>${mediaPreview('E-011')}</div><div class="phone-item"><b>最终视频 · E-012</b>${mediaPreview('E-012')}</div>`:tab==='recent'?`<div class="phone-item"><b>最近删除 · 缓存片段</b><p>${who==='hanjin'?'你们两个不要再……':'此设备没有可恢复的删除消息。'}</p>${who==='hanjin'?'<button class="action-btn" data-evidence="E-008">查看 E-008</button>':''}</div>`:phoneContent();body=`<div class="ios-app"><header><button data-phone-tab="home">‹ 主屏幕</button><b>${phoneApps.find(x=>x[0]===tab)?.[2]||''}</b></header><div class="ios-scroll">${content}</div></div>`}openWindow('Personal Devices',`<div class="section-tag">FICTIONAL DEVICE BACKUPS / 3 USERS</div><div class="phone-tabs">${[['hanjin','角色 C'],['dohun','角色 A'],['kyungmin','角色 B']].map(([id,n])=>`<button class="${who===id?'active':''}" data-phone="${id}">${n}</button>`).join('')}</div><div class="ios-device theme-${name}"><div class="ios-status"><span>23:48</span><span class="ios-island"></span><span>▮▮▮  ▰</span></div>${body}<div class="ios-bottom"><button data-phone-tab="lock" aria-label="锁屏">🔒</button><button class="ios-indicator" data-phone-tab="home" aria-label="返回主屏幕"></button></div></div><p class="meta">虚构同人设备模拟 · 非真实私人记录</p>`)}
 function phoneContent(){
  const who=state.phone,tab=state.phoneTab;
  const data={
@@ -60,7 +61,7 @@ document.addEventListener('click',e=>{
  if(action==='home'){$('#desktop-screen').classList.remove('active');$('#home-screen').classList.add('active');closeWindow();window.scrollTo(0,0)}
  if(open)openPanel(open);
  if(ev)evidenceDetail(ev);
- if(ph){state.phone=ph;state.phoneTab='messages';openDevices()}
+ if(ph){state.phone=ph;state.phoneTab='lock';openDevices()}
  if(tab){state.phoneTab=tab;openDevices()}
  if(choice){state.choice=choice;openReport()}
  if(action==='crossref'){toast('已标记：CROSS-REFERENCED');}
