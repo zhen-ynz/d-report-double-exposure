@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101113">
   <title>D-REPORT — DOUBLE EXPOSURE</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <div class="grain"></div>
@@ -18,14 +18,14 @@
     <section id="home-screen" class="screen active">
       <div class="news-masthead">
         <div class="masthead-line"><span>SEOUL · ENTERTAINMENT</span><span>INDEPENDENT INVESTIGATION UNIT</span></div>
-        <div class="masthead-logo">DISPATCH<span>_</span></div>
+        <div class="masthead-logo">D-REPORT<span>_</span></div>
         <div class="masthead-sub">THE STORY BEHIND THE FRAME</div>
       </div>
-      <div class="breaking"><span>EXCLUSIVE</span> THREE MEMBERS. ONE UNFINISHED STORY.</div>
+      <p class="fiction-label">虚构同人作品 · 非真实新闻或私人记录</p><div class="breaking"><span>EXCLUSIVE</span> THREE MEMBERS. ONE UNFINISHED STORY.</div>
       <article class="lead-story">
-        <div class="lead-image placeholder-scene">
+        <div class="lead-image actual-cover"><img src="assets/photos/news-cover.jpeg" alt="虚构剧情封面">
           <div class="scene-label">PHOTO 01 / UNVERIFIED</div>
-          <div class="scene-silhouettes"><i></i><i></i><i></i></div>
+          
           <div class="scene-caption">THREE FIGURES · ONE NIGHT · SEOUL</div>
         </div>
         <div class="story-kicker">SPECIAL REPORT · FICTIONAL CASE FILE</div>
@@ -36,7 +36,7 @@
       <div class="article-body">
         <p class="dropcap">凌晨，一封没有署名的邮件进入了调查邮箱。邮件正文只有一句话：</p>
         <blockquote>“You are looking at three people, not two.”</blockquote>
-        <p>附件里有三张照片。它们拍摄于不同地点，却出现了相同的时间线索。照片中的人物分别是同一团体的三名成员：金道勋、李炅潣，以及韩振。</p>
+        <p>附件里有三张照片。它们拍摄于不同地点，却出现了相同的时间线索。照片中的人物分别是同一团体的三名成员：角色 A、角色 B，以及角色 C。</p>
         <p>最奇怪的不是他们曾经单独出现，而是每一份资料都像是故意留下了一部分空白。一个人的日历指向另一人的行程，一段语音与群聊中的时间对不上，而一张被删除的照片，似乎解释了所有人的沉默。</p>
         <div class="article-pull">“我们找到的不是一个简单的双人故事。”</div>
         <p>以下内容均为虚构同人调查叙事。所有聊天、文件、行程和影像均为剧情设计，不构成对现实人物的事实陈述。</p>
@@ -63,7 +63,7 @@
           <button class="desk-icon" data-open="devices"><span class="phone-icon">▯</span><b>Devices</b><small>设备备份</small></button>
           <button class="desk-icon" data-open="report"><span class="doc-icon">▤</span><b>Final Report</b><small>最终报告</small></button>
         </div>
-        <div class="desktop-bottom"><span>● SYSTEM ONLINE</span><span>LOCAL ARCHIVE / V1.0</span></div>
+        <div class="desktop-bottom"><span>● SYSTEM ONLINE</span><span>LOCAL ARCHIVE / V1.1</span></div>
       </div>
       <nav class="dock">
         <button data-action="home"><span>⌂</span>NEWS</button>
@@ -82,6 +82,6 @@
   </div>
 
   <div id="toast" class="toast"></div>
-  <script src="app.js"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
