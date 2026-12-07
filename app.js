@@ -1,0 +1,70 @@
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const state = {reviewed:JSON.parse(localStorage.getItem('de_reviewed')||'[]'), opened:JSON.parse(localStorage.getItem('de_opened')||'[]'), phone:'hanjin', phoneTab:'messages', clue:false, choice:''};
+const evidence = [
+ ['E-001','Two Drinks','两杯饮料','一张拍摄于深夜的桌面照片。杯壁上的水珠已经干了一半，照片边缘出现了两只不同的袖口。','23:16 · BACKSTAGE CAFE','初始线索'],
+ ['E-002','Unread Message','未读消息','韩振的聊天列表里留着一条未读消息。发送者没有备注姓名，预览内容只有：“你还没回去？”','23:21 · MESSAGE CACHE','待交叉验证'],
+ ['E-003','Borrowed Jacket','外套','练习室门口的照片里出现一件深色外套。袖口有一处不明显的缝线，与另一份照片中的衣物细节一致。','22:48 · PHOTO ARCHIVE','物品关联'],
+ ['E-004','Private Note','私人备忘录','金道勋的备忘录只有一行： “如果他先问起，就说我只是顺路。”创建时间与那晚的行程重合。','23:03 · DSHN / NOTES','私人记录'],
+ ['E-005','Voice Memo 03','语音备忘录','李炅潣的一段语音没有标题。转写片段：“我知道你也在等。只是这次，我不想先走。”','23:31 · KYM / AUDIO','音频转写'],
+ ['E-006','Shared Calendar','共同日历','日历上有一个没有地点的事件，参与者栏被清空，只剩下同一个时间：23:40。','23:40 · CALENDAR SYNC','时间线线索'],
+ ['E-007','Group Chat','三人群聊','群聊里三个人都在线。对话看起来像普通玩笑，但其中两句回复并没有接上同一个话题。','00:02 · GROUP ARCHIVE','关系线索'],
+ ['E-008','Deleted Message','已删除消息','韩振的备份中恢复出半句文字：“你们两个不要再……”后半段无法读取。','00:17 · RECOVERED CACHE','损坏文件'],
+ ['E-009','Saved Album','收藏相册','李炅潣的收藏夹里有一张没有公开发布的照片。画面只拍到两个人的影子，第三个影子落在画面之外。','ARCHIVE / PRIVATE','视觉线索'],
+ ['E-010','Old Photograph','旧照片','一张更早的后台合照被单独保存。照片背面写着：“不要把那天忘了。”','ARCHIVE / 04 MONTHS AGO','历史线索'],
+ ['E-011','Schedule Log','行程记录','三份行程表在23:00之后出现了相同的空白区间。没有任何一份记录能独立解释这段时间。','SCHEDULE / MERGED','交叉证据'],
+ ['E-012','Last Frame','最后一帧','一段损坏的视频只留下最后几秒：走廊灯光、三个人影，以及回头的动作。无法确认镜头外还有谁。','VIDEO / CORRUPTED','最终线索']
+];
+const subjects = [
+ {id:'dohun',name:'金道勋',role:'SUBJECT A · THE OBSERVER',desc:'习惯把情绪藏在简短的句子里。记录细致，却总在关键处留下空白。'},
+ {id:'kyungmin',name:'李炅潣',role:'SUBJECT B · THE INITIATOR',desc:'表达直接，留下的语音和即时记录比文字更多。他似乎并不介意别人知道自己在场。'},
+ {id:'hanjin',name:'韩振',role:'SUBJECT C · THE CENTER',desc:'保存了最多的碎片，也删除了最多的内容。每一份资料都像经过挑选。'}
+];
+function save(){localStorage.setItem('de_reviewed',JSON.stringify(state.reviewed));localStorage.setItem('de_opened',JSON.stringify(state.opened))}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1900)}
+function openWindow(title,html){$('#window-title').textContent=title.toUpperCase();$('#window-content').innerHTML=html;$('#window-layer').classList.add('open');$('#window-content').scrollTop=0}
+function closeWindow(){$('#window-layer').classList.remove('open')}
+function mark(id){if(!state.reviewed.includes(id)){state.reviewed.push(id);save()} }
+function fileRows(items){return items.map((e,i)=>`<button class="file-row" data-evidence="${e[0]}"><span class="file-symbol">▤</span><span><b>${e[0]} · ${e[2]}</b><small>${e[1]} / ${e[4]}</small></span><em>${state.reviewed.includes(e[0])?'REVIEWED':'OPEN'}</em></button>`).join('')}
+function evidenceDetail(id){const e=evidence.find(x=>x[0]===id);if(!e)return;mark(id);openWindow(e[0],`<div class="section-tag">EVIDENCE FILE / ${e[0]}</div><h3>${e[2]}</h3><p class="subline">${e[1]} · ${e[4]}</p><div class="evidence-card"><div class="meta">ARCHIVE PREVIEW / PLACEHOLDER</div><div class="placeholder-scene" style="height:150px;margin:12px 0"><div class="scene-label">MEDIA NOT ATTACHED</div><div class="scene-caption">REPLACE WITH YOUR PHOTO / VIDEO</div></div><span class="tag">${e[5]}</span><p>${e[3]}</p></div><div class="meta">FILE STATUS · ${state.reviewed.includes(id)?'REVIEWED':'NEW'}</div><button class="action-btn" data-action="crossref">MARK AS CROSS-REFERENCED</button><button class="secondary-btn" data-open="evidence">BACK TO EVIDENCE</button>`)}
+function openPanel(key){
+ const titles={evidence:'Evidence Folder',subjects:'Subject Profiles',timeline:'Timeline',mail:'Anonymous Mail',devices:'Personal Devices',report:'Final Report'};
+ if(key==='evidence')openWindow(titles[key],`<div class="section-tag">CASE ARCHIVE / 12 FILES</div><h3>Evidence</h3><p class="subline">点击文件查看内容。已查看的证据会保存在本机浏览器中。</p><div class="progress-track"><div class="progress-fill" style="width:${state.reviewed.length/evidence.length*100}%"></div></div><p class="meta">${state.reviewed.length} / 12 FILES REVIEWED</p><div class="file-list">${fileRows(evidence)}</div>`);
+ if(key==='subjects')openWindow(titles[key],`<div class="section-tag">PERSONS OF INTEREST / FICTIONAL PROFILES</div><h3>Subjects</h3><p class="subline">三份个人档案。角色描述均为虚构同人设定。</p><div class="subject-grid">${subjects.map(s=>`<div class="subject"><div class="subject-initial">${s.name[0]}</div><div><h4>${s.name}</h4><p class="meta">${s.role}</p><p>${s.desc}</p></div></div>`).join('')}</div><div class="evidence-card"><h4>Relationship Overview</h4><p>金道勋 ↔ 韩振：克制与试探</p><p>李炅潣 ↔ 韩振：直接与拉扯</p><p>金道勋 ↔ 李炅潣：彼此知情的竞争关系</p><p class="meta">THE NATURE OF THIS RELATIONSHIP REMAINS UNCONFIRMED.</p></div>`);
+ if(key==='timeline')openWindow(titles[key],`<div class="section-tag">MERGED RECORDS / LOCAL TIME</div><h3>Timeline</h3><p class="subline">根据目前收集到的文件整理。时间顺序不代表事件因果。</p><div class="timeline">${[['22:48','练习室门口','外套出现在画面边缘。','E-003'],['23:03','私人备忘录','金道勋留下了一句没有解释的备注。','E-004'],['23:16','后台咖啡店','两杯饮料出现在同一张照片里。','E-001'],['23:21','未读消息','韩振没有打开这条消息。','E-002'],['23:31','语音备忘录','李炅潣留下了一段语音。','E-005'],['23:40','日历空白区间','三份记录同时出现空白。','E-006'],['00:02','三人群聊','三个人同时在线。','E-007'],['00:17','已删除消息','恢复内容不完整。','E-008']].map(x=>`<div class="time-item"><b>${x[0]} / ${x[3]}</b><h4>${x[1]}</h4><p>${x[2]}</p></div>`).join('')}</div>`);
+ if(key==='mail')openWindow(titles[key],`<div class="section-tag">INBOX / ENCRYPTED</div><h3>1 New Message</h3><p class="subline">FROM: UNKNOWN · RECEIVED: 00:41</p><div class="mail-card"><div class="meta">SUBJECT: YOU ARE LOOKING AT THREE PEOPLE</div><p>调查员：</p><p>如果你已经打开了这封邮件，说明你至少找到了第一张照片。</p><p>不要只看他们单独留下的东西。把三份记录放在一起。尤其注意23:40之后发生的事。</p><p>你看到的是三个人，不是两个人。</p><p>还有一件事——不要急着替他们做决定。</p><p class="meta">ATTACHMENTS: 03 FILES / 1 DAMAGED VIDEO</p></div><button class="action-btn" data-open="evidence">OPEN ATTACHMENTS</button>`);
+ if(key==='devices')openDevices();
+ if(key==='report')openReport();
+}
+function openDevices(){openWindow('Personal Devices',`<div class="section-tag">LOCAL DEVICE BACKUPS / 3 USERS</div><h3>Personal Devices</h3><p class="subline">选择一台设备，查看其中保留下来的私人记录。</p><div class="phone-tabs">${[['hanjin','韩振'],['dohun','金道勋'],['kyungmin','李炅潣']].map(([id,n])=>`<button class="${state.phone===id?'active':''}" data-phone="${id}">${n}</button>`).join('')}</div><div class="phone-shell"><div class="phone-notch"></div><div class="phone-status"><span>23:48</span><span>●●●  ▰</span></div><div class="phone-title">${({hanjin:'Hanjin’s iPhone',dohun:'Dohun’s iPhone',kyungmin:'Kyungmin’s iPhone'})[state.phone]}</div><div class="phone-hint">BACKUP RESTORED · FICTIONAL DEVICE</div><div class="phone-tabs">${[['messages','Messages'],['gallery','Gallery'],['notes','Notes'],['calendar','Calendar']].map(([id,n])=>`<button class="${state.phoneTab===id?'active':''}" data-phone-tab="${id}">${n}</button>`).join('')}</div>${phoneContent()}</div>`)}
+function phoneContent(){
+ const who=state.phone,tab=state.phoneTab;
+ const data={
+ hanjin:{messages:`<div class="chat-name">Dohun</div><div class="chat-bubble">到宿舍了吗？</div><div class="chat-bubble me">快了。</div><div class="chat-name">Kyungmin</div><div class="chat-bubble">你把外套拿走了？</div><div class="chat-bubble me">明天还你。</div><div class="chat-bubble">我不是在问外套。</div><div class="meta">E-002 / E-007 · MESSAGE CACHE</div>`,gallery:`<div class="phone-item"><b>IMG_2316.jpg</b><p>两杯饮料。画面外还有一只手。</p></div><div class="phone-item"><b>IMG_0017_deleted.jpg</b><p>损坏缩略图：只剩走廊灯光。</p></div>`,notes:`<div class="phone-item"><b>未命名备忘录</b><p>他们都知道。只是没人愿意先把话说清楚。</p></div><div class="lock-card"><div class="lock">▣</div><b>RECOVERED NOTE</b><p>输入线索密码以恢复删除内容。<br>提示：三份记录同时空白的时间。</p><input class="text-input" id="unlock-code" placeholder="HH:MM"><button class="action-btn" data-action="unlock-note">UNLOCK NOTE</button></div>`,calendar:`<div class="phone-item"><b>23:40 · 无标题事件</b><p>地点：未填写<br>参与者：已清空<br>备注：不要迟到。</p></div>`},
+ dohun:{messages:`<div class="chat-name">Hanjin</div><div class="chat-bubble">今天不用等我。</div><div class="chat-bubble me">我没有在等。</div><div class="chat-bubble">好。</div><div class="meta">PRIVATE CHAT / EXCERPT</div>`,gallery:`<div class="phone-item"><b>IMG_0402.jpg</b><p>较早的后台合照。照片中两人站得很近。</p></div><div class="phone-item"><b>IMG_2316_crop.jpg</b><p>同一张饮料照片的裁切版本。</p></div>`,notes:`<div class="phone-item"><b>23:03 / 未命名</b><p>如果他先问起，就说我只是顺路。</p></div><div class="phone-item"><b>草稿</b><p>我知道他也在。问题是，他是不是也知道我知道。</p></div>`,calendar:`<div class="phone-item"><b>23:00 · 行程空白</b><p>原定返程时间被手动删除。</p></div><div class="phone-item"><b>23:40 · 提醒</b><p>不要先离开。</p></div>`},
+ kyungmin:{messages:`<div class="chat-name">Hanjin</div><div class="chat-bubble me">你在哪？</div><div class="chat-bubble">快到了。</div><div class="chat-bubble me">他也在？</div><div class="chat-bubble">你不是知道吗。</div><div class="meta">PRIVATE CHAT / EXCERPT</div>`,gallery:`<div class="phone-item"><b>FAVORITES / 09</b><p>一张未公开照片：墙面上出现三个方向不同的影子。</p></div><div class="phone-item"><b>IMG_2331.m4a</b><p>语音备忘录：我不想先走。</p></div>`,notes:`<div class="phone-item"><b>语音转写 / 23:31</b><p>我知道你也在等。只是这次，我不想先走。</p></div><div class="lock-card"><div class="lock">▣</div><b>ARCHIVED VOICE</b><p>输入群聊里三个人同时在线的时间。</p><input class="text-input" id="unlock-code" placeholder="HH:MM"><button class="action-btn" data-action="unlock-voice">RESTORE AUDIO</button></div>`,calendar:`<div class="phone-item"><b>23:40 · 无标题事件</b><p>提醒：这次不要装作偶遇。</p></div>`}
+ };
+ return data[who][tab];
+}
+function openReport(){const count=state.reviewed.length;openWindow('Final Report',`<div class="section-tag">CASE DE-1207 / FINAL SUBMISSION</div><h3>Who was waiting for whom?</h3><p class="subline">你已经查看 ${count} / 12 份证据。报告不会给出唯一正确答案。</p><div class="evidence-card"><div class="meta">INVESTIGATOR'S INTERPRETATION</div><p>三个人都知道彼此的存在，但他们留下的记录并没有给出同一个答案。</p><div class="choice-list">${[['a','金道勋一直在等韩振。'],['b','李炅潣并不打算把主动权交出去。'],['c','韩振知道两个人都在等，却没有选择其中任何一个。'],['d','他们都在等待，只是等待的东西并不相同。']].map(([v,t])=>`<button class="choice ${state.choice===v?'selected':''}" data-choice="${v}">${t}</button>`).join('')}</div><button class="action-btn" data-action="submit-report">SUBMIT MY INTERPRETATION</button></div><div class="mail-card"><div class="meta">CASE STATUS</div><h3 style="font-size:18px">INCONCLUSIVE</h3><p>Three people were involved. We found the messages. We found the photographs. We found the dates. But we never found an answer to the question that mattered most.</p><p><b>WHO WAS WAITING FOR WHOM?</b></p><p class="meta">CASE REMAINS OPEN.</p></div><button class="secondary-btn" data-action="reset">RESET LOCAL PROGRESS</button>`)}
+document.addEventListener('click',e=>{
+ const action=e.target.closest('[data-action]')?.dataset.action;
+ const open=e.target.closest('[data-open]')?.dataset.open;
+ const ev=e.target.closest('[data-evidence]')?.dataset.evidence;
+ const ph=e.target.closest('[data-phone]')?.dataset.phone;
+ const tab=e.target.closest('[data-phone-tab]')?.dataset.phoneTab;
+ const choice=e.target.closest('[data-choice]')?.dataset.choice;
+ if(action==='enter'){$('#home-screen').classList.remove('active');$('#desktop-screen').classList.add('active');window.scrollTo(0,0)}
+ if(action==='home'){$('#desktop-screen').classList.remove('active');$('#home-screen').classList.add('active');closeWindow();window.scrollTo(0,0)}
+ if(open)openPanel(open);
+ if(ev)evidenceDetail(ev);
+ if(ph){state.phone=ph;state.phoneTab='messages';openDevices()}
+ if(tab){state.phoneTab=tab;openDevices()}
+ if(choice){state.choice=choice;openReport()}
+ if(action==='crossref'){toast('已标记：CROSS-REFERENCED');}
+ if(action==='unlock-note'||action==='unlock-voice'){const val=$('#unlock-code')?.value.trim();if(val==='23:40'){state.clue=true;toast('ACCESS GRANTED · FILE RESTORED');openWindow('Recovered File',`<div class="section-tag">RESTORED DATA / SUCCESS</div><h3>Recovered fragment</h3><div class="evidence-card"><p>“我不想让你们任何一个人觉得，自己只是顺路。”</p><p class="meta">FRAGMENT RESTORED · 23:40</p></div><button class="action-btn" data-open="evidence">RETURN TO EVIDENCE</button>`)}else toast('ACCESS DENIED · CHECK THE TIMESTAMP')}
+ if(action==='submit-report'){if(!state.choice){toast('请先选择你的判断');return}toast('REPORT SUBMITTED · CASE REMAINS OPEN');}
+ if(action==='reset'){if(confirm('确定清除本机保存的调查进度吗？')){state.reviewed=[];state.opened=[];state.choice='';save();openReport();toast('LOCAL PROGRESS RESET')}}
+});
+$('#window-close').addEventListener('click',closeWindow);$('#window-back').addEventListener('click',closeWindow);
+$('#window-layer').addEventListener('click',e=>{if(e.target.id==='window-layer')closeWindow()});
