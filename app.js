@@ -67,7 +67,36 @@ document.addEventListener('click',e=>{
  if(action==='crossref'){toast('已标记：CROSS-REFERENCED');}
  if(action==='unlock-note'||action==='unlock-voice'){const val=$('#unlock-code')?.value.trim();if(val==='23:40'){state.clue=true;toast('ACCESS GRANTED · FILE RESTORED');openWindow('Recovered File',`<div class="section-tag">RESTORED DATA / SUCCESS</div><h3>Recovered fragment</h3><div class="evidence-card"><p>“我不想让你们任何一个人觉得，自己只是顺路。”</p><p class="meta">FRAGMENT RESTORED · 23:40</p></div><button class="action-btn" data-open="evidence">RETURN TO EVIDENCE</button>`)}else toast('ACCESS DENIED · CHECK THE TIMESTAMP')}
  if(action==='submit-report'){if(!state.choice){toast('请先选择你的判断');return}toast('REPORT SUBMITTED · CASE REMAINS OPEN');}
- if(action==='reset'){if(confirm('确定清除本机保存的调查进度吗？')){state.reviewed=[];state.opened=[];state.choice='';save();openReport();toast('LOCAL PROGRESS RESET')}}
+ if(action==='reset'){if(confirm('确定清除本机保存的调查进度吗？')){state.reviewed=[];state.opened=[];state.choice='';save();desk.unlocked=false;desk.restored=false;desk.read=false;desk.events=[];deskSave();openReport();toast('LOCAL PROGRESS RESET')}}
 });
 $('#window-close').addEventListener('click',closeWindow);$('#window-back').addEventListener('click',closeWindow);
 $('#window-layer').addEventListener('click',e=>{if(e.target.id==='window-layer')closeWindow()});
+
+/* V1.3: local fictional desktop */
+const desk = JSON.parse(localStorage.getItem('de_desktop13') || '{"unlocked":false,"restored":false,"read":false,"events":[]}');
+function deskSave(){localStorage.setItem('de_desktop13',JSON.stringify(desk))}
+function deskLog(label){desk.events.unshift(label);desk.events=desk.events.slice(0,30);deskSave()}
+const winRow=(icon,title,sub,attrs)=>`<button class="win-row" ${attrs}><span class="win-symbol">${icon}</span><span><b>${title}</b><small>${sub}</small></span><span>›</span></button>`;
+const winHead=(path)=>`<div class="win-path">⌂ &nbsp; ${path}</div><div class="win-tools"><button data-open="explorer">↑ 文件资源管理器</button><button data-open="start">⊞ 开始</button></div>`;
+const originalPanel=openPanel;
+openPanel=function(key){
+ if(!['start','explorer','archive','hidden','mail','inbox','sent','drafts','junk','message','vault','trash','logs'].includes(key)){originalPanel(key);return}
+ if(key!=='logs')deskLog('OPEN / '+key.toUpperCase());
+ let title='',body='';
+ if(key==='start'){title='Start';body=winHead('Start')+['explorer','mail','vault','trash','logs','devices','report'].map((k,i)=>winRow(['📁','✉','🔒','🗑','▤','▯','▤'][i],['文件资源管理器','私人邮箱','加密文件夹','回收站','系统访问日志','设备备份','最终报告'][i],'D-REPORT',`data-open="${k}"`)).join('')}
+ if(key==='explorer'){title='File Explorer';body=winHead('This PC / Case DE-1207')+winRow('📁','Evidence','12 个证据文件','data-open="archive"')+winRow('📁','Subjects','人物档案','data-open="subjects"')+winRow('📁','Timeline','时间线','data-open="timeline"')+winRow('🔒','Encrypted','受保护的剧情文件','data-open="vault"')+winRow('▯','Devices','三部手机备份','data-open="devices"')+'<button class="secondary-btn" data-open="hidden">显示隐藏文件</button>'}
+ if(key==='archive'){title='Evidence / Explorer';body=winHead('This PC / Evidence')+fileRows(evidence)}
+ if(key==='hidden'){title='Hidden Files';body=winHead('This PC / Hidden')+winRow('▤','.sync-log.txt','隐藏文件 · 23:40','data-open="logs"')+winRow('🗑','deleted-cache','已删除缓存','data-open="trash"')}
+ if(['mail','inbox','sent','drafts','junk'].includes(key)){title='Private Mail';body='<div class="win-tools">'+[['inbox','收件箱'],['sent','已发送'],['drafts','草稿箱'],['junk','垃圾邮件']].map(([k,t])=>`<button data-open="${k}">${t}</button>`).join('')+'</div>';body+=key==='mail'||key==='inbox'?winRow('✉','UNKNOWN · You are looking at three people',desk.read?'已读 · 00:41':'未读 · 00:41','data-open="message"'):key==='drafts'?'<div class="mail-card">未发送草稿：请核对 23:40 的共同日历。<button class="secondary-btn" data-evidence="E-006">查看日历证据</button></div>':'<p class="subline">此文件夹为空。</p>'}
+ if(key==='message'){desk.read=true;deskSave();originalPanel('mail');$('#window-content').insertAdjacentHTML('afterbegin','<button class="secondary-btn" data-open="inbox">‹ 返回收件箱</button>');return}
+ if(key==='vault'){title='Encrypted Folder';body=winHead('This PC / Encrypted')+(desk.unlocked?'<div class="mail-card"><b>ACCESS GRANTED</b><p>三份日历在同一分钟出现空白。时间一致不代表结论一致。</p><button class="action-btn" data-evidence="E-006">打开共同日历</button><button class="secondary-btn" data-evidence="E-012">打开最终视频</button></div>':'<div class="mail-card"><h3>输入访问密码</h3><p>提示：角色手机日历中没有标题的事件时间。</p><input id="desk-password" class="win-input" placeholder="HH:MM" autocomplete="off"><button class="action-btn" data-win="unlock">解锁文件夹</button></div>')}
+ if(key==='trash'){title='Recycle Bin';body=winHead('Recycle Bin')+(desk.restored?'<p>缓存已恢复。</p>'+winRow('▤','recovered-message.txt','已恢复 · E-008','data-evidence="E-008"'):'<div class="mail-card"><b>deleted-message.cache</b><p>删除时间：00:17 · 虚构剧情缓存</p><button class="action-btn" data-win="restore">恢复文件</button></div>')}
+ if(key==='logs'){title='Event Viewer';body=winHead('System / Event Viewer')+'<div class="win-log"><p>23:40 / SYNC INTERRUPTED</p><p>00:17 / CACHE DELETED</p><p>00:41 / MAIL RECEIVED</p><hr><small>本次调查操作（仅保存在本机）</small>'+desk.events.map(x=>`<p>${x}</p>`).join('')+'</div>'}
+ openWindow(title,body)
+};
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-win]')?.dataset.win;
+ if(a==='unlock'){if(document.querySelector('#desk-password')?.value.trim()==='23:40'){desk.unlocked=true;deskLog('VAULT / UNLOCKED');openPanel('vault')}else toast('密码错误，请核对手机日历')}
+ if(a==='restore'){desk.restored=true;deskLog('CACHE / RESTORED');openPanel('trash')}
+
+});
