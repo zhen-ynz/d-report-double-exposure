@@ -1,249 +1,389 @@
 {
-  "introTitle": "\u4f60\u6536\u5230\u4e86\u4e00\u5c01\u90ae\u4ef6",
-  "introBody": "\u90ae\u4ef6\u5185\u5bb9\u4f7f\u4f60\u7206\u51fa\u4e86TWS\u961f\u5185\u6210\u5458\u7591\u4f3c\u604b\u7231\u7684\u9ed1\u6599\uff0c\u4f46\u516c\u53f8\u5e76\u6ca1\u6709\u7ed9\u51fa\u53cd\u5e94\u8ba9\u4f60\u6c14\u607c\uff0c\u4e8e\u662f\u4f60\u51b3\u5b9a\u6df1\u6252\u4e0b\u53bb\uff0c\u53d1\u73b0\u8fd9\u80cc\u540e\u4f3c\u4e4e\u66f4\u590d\u6742",
-  "introButton": "\u8fdb\u5165\u65b0\u95fb\u9875\u9762",
-  "headline": "\u3010\u72ec\u5bb6\u3011TWS\u97e9\u632f\u3001\u91d1\u9053\u52cb\u7591\u4f3c\u604b\u7231\uff1f\u88ab\u62cd\u5341\u6307\u7d27\u6263\u540c\u8fd4\u7231\u5de2\uff01",
-  "deck": "\u53d1\u73b0\u955c\u5934\u79d2\u53d8\u614c\u4e71\uff0c\u539f\u672c\u770b\u4f3c\u666e\u901a\u7684\u6210\u5458\u4e92\u52a8\u662f\u5426\u53e6\u6709\u9690\u60c5",
-  "byline": "D-REPORT \u5a31\u4e50\u65b0\u95fb\u7ec4",
-  "body": "\u636e\u6089\u4e8c\u4eba\u6b64\u6b21\u7591\u4f3c\u7ed3\u4f34\u51fa\u6e38\uff0c\ufffc\u884c\u7a0b\u76f8\u5f53\u79c1\u5bc6\uff0c\u66f4\u88ab\u62cd\u5230\u5341\u6307\u7d27\u6263\uff0c\u4e8c\u4eba\u4e00\u8def\u7275\u7740\u5bf9\u65b9\u7684\u624b\u672a\u66fe\u677e\u624b\u76f4\u5230\u53d1\u73b0\u540e\u614c\u5f20\u677e\u624b\u56de\u5934\u5c3d\u663e\u5fc3\u865a\uff01\n\n\u540c\u4e00\u4e2a\u7ec4\u5408\uff0c\u540c\u4e00\u6bb5\u7ec3\u4e60\u751f\u7ecf\u5386\uff0c\u671d\u5915\u76f8\u5904\u7684 \u4e24\u4e2a\u4eba\u662f\u5426\u5728\u4e0d\u77e5\u4e0d\u89c9\u95f4\u4ea7\u751f\u4e86\u8d85\u8d8a\u53cb\u60c5\u7684\u611f\u60c5\uff1f\u662f\u957f\u65f6\u95f4\u5171\u540c\u751f\u6d3b\u5f62\u6210\u7684\u4f9d\u8d56\uff0c\u8fd8\u662f\u4e00\u6bb5\u5c1a\u672a\u516c\u5f00\u7684\u604b\u60c5\uff1f\n\n\u5bf9\u4e8e\u6b63\u5904\u4e8e\u4e8b\u4e1a\u4e0a\u5347\u671f\u7684tws\u800c\u8a00\uff0c\u961f\u5185\u604b\u60c5\u770b\u8d77\u6765\u662f\u4e00\u4e2a\u6781\u4e3a\u654f\u611f\u7684\u8bdd\u9898\uff5e\u6240\u5c5e\u516c\u53f8\u76ee\u524d\u5c1a\u672a\u5bf9\u6b64\u4f5c\u51fa\u56de\u5e94\uff0c\u4e24\u4f4d\u5f53\u4e8b\u4eba\u4e5f\u672a\u5c31\u76f8\u5173\u4f20\u95fb\u8868\u660e\u6001\u5ea6\u3002\n\n\u8fd9\u6bb5\u5173\u7cfb\u7a76\u7adf\u6b62\u4e8e\u53cb\u60c5\uff0c\u8fd8\u662f\u65e9\u5df2\u8d85\u8d8a\u4e86\u961f\u53cb\u7684\u754c\u9650\uff1f\n\nD-REPORT\u5c06\u6301\u7eed\u5173\u6ce8\u3002",
+  "introTitle": "你收到了一封邮件",
+  "introBody": "邮件内容使你爆出了TWS队内成员疑似恋爱的黑料，但公司并没有给出反应让你气恼，于是你决定深扒下去，发现这背后似乎更复杂",
+  "introButton": "进入新闻页面",
+  "headline": "【独家】TWS韩振、金道勋疑似恋爱？被拍十指紧扣同返爱巢！",
+  "deck": "发现镜头秒变慌乱，原本看似普通的成员互动是否另有隐情",
+  "byline": "D-REPORT 娱乐新闻组",
+  "body": "据悉二人此次疑似结伴出游，￼行程相当私密，更被拍到十指紧扣，二人一路牵着对方的手未曾松手直到发现后慌张松手回头尽显心虚！\n\n同一个组合，同一段练习生经历，朝夕相处的 两个人是否在不知不觉间产生了超越友情的感情？是长时间共同生活形成的依赖，还是一段尚未公开的恋情？\n\n对于正处于事业上升期的tws而言，队内恋情看起来是一个极为敏感的话题～所属公司目前尚未对此作出回应，两位当事人也未就相关传闻表明态度。\n\n这段关系究竟止于友情，还是早已超越了队友的界限？\n\nD-REPORT将持续关注。",
   "articles": {
     "night": {
-      "cat": "\u6700\u65b0\u5feb\u8baf",
-      "title": "TWS\u7537\u56e2\u6210\u5458\u604b\u7231\u518d\u6dfb\u5b9e\u9524",
+      "cat": "最新快讯",
+      "title": "TWS男团成员恋爱再添实锤",
       "time": "12.08 / 00:15",
-      "body": "\u604b\u60c5\u7591\u4e91\u518d\u5ea6\u5347\u7ea7\uff01D-REPORT\u5c06\u6301\u7eed\u5173\u6ce8\u3002"
+      "body": "恋情疑云再度升级！D-REPORT将持续关注。"
     },
     "jacket": {
-      "cat": "\u73b0\u573a\u8bb0\u5f55",
-      "title": "\u4e00\u4ef6\u7231\u8863\u4e24\u4eba\u7a7f\uff1f\u540c\u6b3e\u9732\u7aef\u502a",
+      "cat": "现场记录",
+      "title": "一件爱衣两人穿？同款露端倪",
       "time": "12.07 / 23:10",
-      "body": "\u7a7f\u540c\u4e00\u4ef6\u8863\u670d\u5df2\u7ecf\u81ea\u7136\u5230\u4e0d\u518d\u9690\u85cf\uff0c\u6216\u8bb8\u5e76\u4e0d\u662f\u961f\u670d\u662f\u60c5\u4fa3\u88c5"
+      "body": "穿同一件衣服已经自然到不再隐藏，或许并不是队服是情侣装"
     },
     "timeline": {
-      "cat": "\u8c03\u67e5\u66f4\u65b0",
-      "title": "\u5171\u540c\u65e5\u5386\u51fa\u73b0\u65f6\u95f4\u7f3a\u53e3",
+      "cat": "调查更新",
+      "title": "共同日历出现时间缺口",
       "time": "12.08 / 00:41",
-      "body": "\u4e24\u4efd\u65f6\u95f4\u8bb0\u5f55\u53ef\u4ee5\u76f8\u4e92\u5370\u8bc1\uff0c\u4f46\u65f6\u95f4\u4e00\u81f4\u4e0d\u7b49\u4e8e\u5730\u70b9\u4e00\u81f4\u3002\u8c03\u67e5\u4ecd\u672a\u7ed3\u675f\u3002"
+      "body": "两份时间记录可以相互印证，但时间一致不等于地点一致。调查仍未结束。"
     },
     "correction": {
-      "cat": "\u7f16\u8f91\u90e8\u66f4\u6b63",
-      "title": "\u5173\u4e8e\u6700\u540e\u4e00\u5e27\uff1a\u64a4\u56de\u6b64\u524d\u7684\u786e\u5b9a\u6027\u5224\u65ad",
+      "cat": "编辑部更正",
+      "title": "关于最后一帧：撤回此前的确定性判断",
       "time": "12.08 / 01:20",
-      "body": "\u9690\u85cf\u6863\u6848\u663e\u793a\uff0c\u4e09\u4efd\u8bb0\u5f55\u6765\u81ea\u4e0d\u540c\u89c6\u89d2\u3002\u7f16\u8f91\u90e8\u64a4\u56de\u4efb\u4f55\u5c06\u4e0d\u5b8c\u6574\u8d44\u6599\u89e3\u91ca\u4e3a\u786e\u5b9a\u5173\u7cfb\u7684\u5224\u65ad\u3002\u6848\u4ef6\u4ecd\u5f00\u653e\u3002"
+      "body": "隐藏档案显示，三份记录来自不同视角。编辑部撤回任何将不完整资料解释为确定关系的判断。案件仍开放。"
     }
   },
   "comments": [
     [
       "reader_041",
-      "\u4ec5\u51ed\u8fd9\u4e24\u4e2a\u7167\u7247\u5f88\u96be\u5224\u65ad\u5c31\u662f\u604b\u7231\u5427\u3002\u3002\u522b\u9020\u8c23\u4e86"
+      "仅凭这两个照片很难判断就是恋爱吧。。别造谣了"
     ],
     [
       "archive_17",
-      "\u54ea\u91cc\u50cfkdh\u548chz\u8fd9\u4e24\u4e2a\u4eba\u4e86"
+      "哪里像kdh和hz这两个人了"
     ],
     [
       "deleted_03",
-      "\u8be5\u8bc4\u8bba\u5df2\u5220\u9664\u3002"
+      "该评论已删除。"
     ],
     [
       "y7u_02",
-      "\uff1f\uff1f\uff1f\uff1f\uff1f\uff1f"
+      "？？？？？？"
     ],
     [
       "m0n_82x",
-      "\u5982\u679c\u662f\u771f\u7684 \u5ac2\u5b50\u4f60\u597d\u5ac2\u5b50\u6eda\u51fa\u8001\u5410\u884c\u5417\ud83e\udd2e\ud83e\udd2e\ud83e\udd2e"
+      "如果是真的 嫂子你好嫂子滚出老吐行吗🤮🤮🤮"
     ],
     [
       "l9_zz01",
-      "\u54ea\u6765\u7684lkm\u5c0f\u7f16"
+      "哪来的lkm小编"
     ],
     [
       "yu0_6kk",
-      "\u6211\u600e\u4e48\u89c9\u5f97.. \u540e\u9762\u53c8\u7206\u7684\u90a3\u4e2a\u65b0\u95fb\u56fe\u5de6\u8fb9\u80fd\u770b\u51fa\u6765\u662f\u86d9\uff0c\u4f46\u53f3\u8fb9\u770b\u8d77\u6765\u50cf\u5a1f\u5b50\u554a\uff0c\u628a\u4e24\u6bb5\u62fc\u8d77\u6765\u9020\u8c23\u604b\u60c5\u4e5f\u592a\u597d\u7b11\u4e86"
+      "我怎么觉得.. 后面又爆的那个新闻图左边能看出来是蛙，但右边看起来像娟子啊，把两段拼起来造谣恋情也太好笑了"
     ],
     [
       "r3n_082",
-      "\u4e0d\u662f\uff0c\u4e00\u773cai\u56fe\u4f60\u4eec\u4e5f\u4fe1\u3002\u3002\u4fe1\u7684\u4eba\u8fd9\u8f88\u5b50\u6709\u4e86"
+      "不是，一眼ai图你们也信。。信的人这辈子有了"
     ],
     [
       "o2x_7n",
-      "\u4e0a\u9762\u7684\u8d29\u5251\u5c11\u5e26\u843d\u6795"
+      "上面的贩剑少带落枕"
     ],
     [
       "gyia-8hm",
-      "\u54e5\u54e5\u4f60\u4eec\u597d\u6837\u7684\u961f\u5185\u89e3\u51b3\uff0c\u79c1\u751f\u8981\u662f\u8fdb\u4f60\u4eec\u5bbf\u820d\u7ffb\u4e0d\u51fa\u6590\u6d4e\u676f\u90fd\u7edd\u671b\u4e86\uff0c\u6ca1\u60f3\u5230\u539f\u6765\u961f\u53cb\u5c31\u662f\u6211\u7684\u676f"
+      "哥哥你们好样的队内解决，私生要是进你们宿舍翻不出斐济杯都绝望了，没想到原来队友就是我的杯"
     ],
     [
       "q8_0v",
-      "\u5367\u69fd"
+      "卧槽"
     ]
   ],
   "evidence": {
     "E-001": {
-      "title": "\u4e24\u676f\u996e\u6599",
-      "body": "\u4e00\u5f20\u62cd\u6444\u4e8e\u684c\u9762\u7167\u7247\uff0c\u4f3c\u4e4e\u5e76\u4e0d\u80fd\u8bc1\u660e\u4ec0\u4e48"
+      "title": "两杯饮料",
+      "body": "一张拍摄于桌面照片，似乎并不能证明什么"
     },
     "E-002": {
-      "title": "\u672a\u8bfb\u6d88\u606f",
-      "body": "\u97e9\u632f\u7684\u804a\u5929\u5217\u8868\u91cc\u6709\u4e00\u6761\u672a\u8bfb\u6d88\u606f\uff0c\u53d1\u9001\u8005\u6ca1\u6709\u5907\u6ce8\u59d3\u540d\n\u9884\u89c8\u5185\u5bb9\uff1a\u201c\u4f60\u8fd8\u6ca1\u56de\u53bb\uff1f\u201d"
+      "title": "未读消息",
+      "body": "韩振的聊天列表里有一条未读消息，发送者没有备注姓名\n预览内容：“你还没回去？”"
     },
     "E-003": {
-      "title": "\u5916\u5957",
-      "body": "\u97e9\u632f\u4e0e\u91d1\u9053\u52cb\u7684\u540c\u6b3e\u5916\u5957\uff0c\u4f3c\u4e4e\u80fd\u4f50\u8bc1\u604b\u7231\u7ec6\u8282"
+      "title": "外套",
+      "body": "韩振与金道勋的同款外套，似乎能佐证恋爱细节"
     },
     "E-004": {
-      "title": "\u79c1\u4eba\u5907\u5fd8\u5f55",
-      "body": "\u91d1\u9053\u52cb\u7684\u5907\u5fd8\u5f55\uff1a \u201c\u5982\u679c\u4ed6\u95ee\u8d77\u6211\u5c31\u8bf4\u6211\u53ea\u662f\u987a\u8def\u201d\n\u521b\u5efa\u65f6\u95f4\u4f3c\u4e4e\u4e0e\u67d0\u665a\u7684\u884c\u7a0b\u91cd\u5408"
+      "title": "私人备忘录",
+      "body": "金道勋的备忘录： “如果他问起我就说我只是顺路”\n创建时间似乎与某晚的行程重合"
     },
     "E-005": {
-      "title": "\u8bed\u97f3\u5907\u5fd8\u5f55",
-      "body": "\u674e\u7085\u6f63\u7684\u4e00\u6bb5\u8bed\u97f3\u3002\n\u8bed\u97f3\u8f6c\u5199\u7247\u6bb5\uff1a\u201c\u54e5\u8fd9\u6b21\u6211\u4e0d\u60f3\u5148\u8d70\u201d"
+      "title": "语音备忘录",
+      "body": "李炅潣的一段语音。\n语音转写片段：“哥这次我不想先走”"
     },
     "E-006": {
-      "title": "\u5171\u540c\u65e5\u5386",
-      "body": "\u65e5\u5386\u4e0a\u6709\u4e00\u4e2a\u6ca1\u6709\u5730\u70b9\u7684\u4e8b\u4ef6\uff0c\u53c2\u4e0e\u8005\u680f\u88ab\u6e05\u7a7a\n\n\u65f6\u95f4\u663e\u793a23:40"
+      "title": "共同日历",
+      "body": "日历上有一个没有地点的事件，参与者栏被清空\n\n时间显示23:40"
     },
     "E-007": {
-      "title": "\u7fa4\u804a",
-      "body": "\u7fa4\u804a\u91cc\u4e09\u4e2a\u4eba\u7684\u5bf9\u8bdd\u770b\u8d77\u6765\u50cf\u666e\u901a\u73a9\u7b11\n\n\u4f46\u4f3c\u4e4e\u56de\u590d\u5e76\u6ca1\u6709\u63a5\u4e0a\u540c\u4e00\u4e2a\u8bdd\u9898"
+      "title": "群聊",
+      "body": "群聊里三个人的对话看起来像普通玩笑\n\n但似乎回复并没有接上同一个话题"
     },
     "E-008": {
-      "title": "\u5df2\u5220\u9664\u6d88\u606f",
-      "body": "\u97e9\u632f\u7684\u5907\u4efd\u4e2d\u6062\u590d\u51fa\u534a\u53e5\u6587\u5b57\uff1a\u201c\u4f60\u4eec\u4e24\u4e2a\u4e0d\u8981\u518d\u2026\u2026\u201d\n\u540e\u534a\u6bb5\u65e0\u6cd5\u8bfb\u53d6"
+      "title": "已删除消息",
+      "body": "韩振的备份中恢复出半句文字：“你们两个不要再……”\n后半段无法读取"
     },
     "E-009": {
-      "title": "\u6536\u85cf\u76f8\u518c",
-      "body": "\u97e9\u632f\u7684\u76f8\u518c"
+      "title": "收藏相册",
+      "body": "韩振的相册"
     },
     "E-010": {
-      "title": "\u65e7\u7167\u7247",
-      "body": "\u4f3c\u4e4e\u662f\u4e00\u5f20\u65e9\u671f\u7684\u540e\u53f0\u5408\u7167\n\n\u7167\u7247\u80cc\u9762\u5199\u7740\uff1a\u53ef\u4ee5\u56de\u5230\u4e00\u5f00\u59cb\u5417"
+      "title": "旧照片",
+      "body": "似乎是一张早期的后台合照\n\n照片背面写着：可以回到一开始吗"
     },
     "E-011": {
-      "title": "\u884c\u7a0b\u8bb0\u5f55",
-      "body": "\u4e09\u4eba\u7684\u884c\u7a0b\u572823:00\u4e4b\u540e\u51fa\u73b0\u4e86\u4e00\u81f4\u7684\u7a7a\u767d\n\n\u540c\u65f6\u95f4wvs\u6652\u51fa\u7684\u5408\u7167\u4f3c\u4e4e\u80fd\u89e3\u91ca\u8fd9\u6bb5\u65f6\u95f4"
+      "title": "行程记录",
+      "body": "三人的行程在23:00之后出现了一致的空白\n\n同时间wvs晒出的合照似乎能解释这段时间"
     },
     "E-012": {
-      "title": "\u6700\u540e\u4e00\u5e27",
-      "body": "\u4e00\u6bb5\u635f\u574f\u7684\u89c6\u9891\uff0c\u53ea\u7559\u4e0b\u6700\u540e\u51e0\u79d2"
+      "title": "最后一帧",
+      "body": "一段损坏的视频，只留下最后几秒"
     }
   },
   "endings": {
     "a": {
-      "title": "\u89c2\u5bdf\u8005",
-      "body": "A \u7684\u7b49\u5f85\u53ef\u4ee5\u89e3\u91ca\u90e8\u5206\u8bb0\u5f55\uff0c\u5374\u65e0\u6cd5\u89e3\u91ca\u5176\u4ed6\u4eba\u7684\u9009\u62e9\u3002"
+      "title": "观察者",
+      "body": "A 的等待可以解释部分记录，却无法解释其他人的选择。"
     },
     "b": {
-      "title": "\u4e3b\u52a8\u8005",
-      "body": "B \u7684\u4e3b\u52a8\u5e76\u4e0d\u80fd\u8bc1\u660e\u4ed6\u638c\u63e1\u4e86\u5168\u90e8\u4fe1\u606f\u3002"
+      "title": "主动者",
+      "body": "B 的主动并不能证明他掌握了全部信息。"
     },
     "c": {
-      "title": "\u4e2d\u5fc3\u4eba\u7269",
-      "body": "C \u7684\u6c89\u9ed8\u5e76\u4e0d\u7b49\u4e8e\u540c\u610f\u6216\u62d2\u7edd\u3002"
+      "title": "中心人物",
+      "body": "C 的沉默并不等于同意或拒绝。"
     },
     "d": {
-      "title": "\u53cc\u91cd\u66dd\u5149",
-      "body": "\u4e09\u79cd\u89c6\u89d2\u5e76\u5b58\uff0c\u7b49\u5f85\u7684\u5bf9\u8c61\u4ecd\u65e0\u6cd5\u786e\u5b9a\u3002"
+      "title": "双重曝光",
+      "body": "三种视角并存，等待的对象仍无法确定。"
     },
     "hidden": {
-      "title": "\u7f3a\u5931\u7684\u4e00\u5e27",
-      "body": "\u8c03\u67e5\u5458\u62d2\u7edd\u628a\u4e0d\u5b8c\u6574\u7684\u8bb0\u5f55\u53d8\u6210\u786e\u5b9a\u7684\u5173\u7cfb\u7ed3\u8bba\u3002\u6700\u540e\u4e00\u5e27\u4e4b\u5916\uff0c\u4ecd\u6709\u672a\u88ab\u8bb0\u5f55\u7684\u9009\u62e9\u3002"
+      "title": "缺失的一帧",
+      "body": "调查员拒绝把不完整的记录变成确定的关系结论。最后一帧之外，仍有未被记录的选择。"
     }
   },
   "subjects": {
     "dohun": {
-      "title": "\u89d2\u8272 A",
-      "role": "SUBJECT A \u00b7 THE OBSERVER",
-      "body": "\u4e60\u60ef\u628a\u60c5\u7eea\u85cf\u5728\u7b80\u77ed\u7684\u53e5\u5b50\u91cc\u3002\u8bb0\u5f55\u7ec6\u81f4\uff0c\u5374\u603b\u5728\u5173\u952e\u5904\u7559\u4e0b\u7a7a\u767d\u3002"
+      "title": "角色 A",
+      "role": "SUBJECT A · THE OBSERVER",
+      "body": "习惯把情绪藏在简短的句子里。记录细致，却总在关键处留下空白。"
     },
     "kyungmin": {
-      "title": "\u89d2\u8272 B",
-      "role": "SUBJECT B \u00b7 THE INITIATOR",
-      "body": "\u8868\u8fbe\u76f4\u63a5\uff0c\u7559\u4e0b\u7684\u8bed\u97f3\u548c\u5373\u65f6\u8bb0\u5f55\u6bd4\u6587\u5b57\u66f4\u591a\u3002\u4ed6\u4f3c\u4e4e\u5e76\u4e0d\u4ecb\u610f\u522b\u4eba\u77e5\u9053\u81ea\u5df1\u5728\u573a\u3002"
+      "title": "角色 B",
+      "role": "SUBJECT B · THE INITIATOR",
+      "body": "表达直接，留下的语音和即时记录比文字更多。他似乎并不介意别人知道自己在场。"
     },
     "hanjin": {
-      "title": "\u89d2\u8272 C",
-      "role": "SUBJECT C \u00b7 THE CENTER",
-      "body": "\u4fdd\u5b58\u4e86\u6700\u591a\u7684\u788e\u7247\uff0c\u4e5f\u5220\u9664\u4e86\u6700\u591a\u7684\u5185\u5bb9\u3002\u6bcf\u4e00\u4efd\u8d44\u6599\u90fd\u50cf\u7ecf\u8fc7\u6311\u9009\u3002"
+      "title": "角色 C",
+      "role": "SUBJECT C · THE CENTER",
+      "body": "保存了最多的碎片，也删除了最多的内容。每一份资料都像经过挑选。"
     }
   },
   "relations": {
     "overview": {
-      "title": "\u5173\u7cfb\u6982\u89c8",
-      "body": "\u89d2\u8272 A \u2194 \u89d2\u8272 C\uff1a\u514b\u5236\u4e0e\u8bd5\u63a2\n\u89d2\u8272 B \u2194 \u89d2\u8272 C\uff1a\u76f4\u63a5\u4e0e\u62c9\u626f\n\u89d2\u8272 A \u2194 \u89d2\u8272 B\uff1a\u5f7c\u6b64\u77e5\u60c5\u7684\u7ade\u4e89\u5173\u7cfb",
-      "note": "\u5173\u7cfb\u6027\u8d28\u5c1a\u672a\u786e\u8ba4\u3002"
-    }
-  },
-  "timeline": {
-    "E-003": {
-      "time": "22:48",
-      "title": "\u7ec3\u4e60\u5ba4\u95e8\u53e3",
-      "body": "\u5916\u5957\u51fa\u73b0\u5728\u753b\u9762\u8fb9\u7f18\u3002"
-    },
-    "E-004": {
-      "time": "23:03",
-      "title": "\u79c1\u4eba\u5907\u5fd8\u5f55",
-      "body": "\u89d2\u8272 A\u7559\u4e0b\u4e86\u4e00\u53e5\u6ca1\u6709\u89e3\u91ca\u7684\u5907\u6ce8\u3002"
-    },
-    "E-001": {
-      "time": "23:16",
-      "title": "\u540e\u53f0\u5496\u5561\u5e97",
-      "body": "\u4e24\u676f\u996e\u6599\u51fa\u73b0\u5728\u540c\u4e00\u5f20\u7167\u7247\u91cc\u3002"
-    },
-    "E-002": {
-      "time": "23:21",
-      "title": "\u672a\u8bfb\u6d88\u606f",
-      "body": "\u89d2\u8272 C\u6ca1\u6709\u6253\u5f00\u8fd9\u6761\u6d88\u606f\u3002"
-    },
-    "E-005": {
-      "time": "23:31",
-      "title": "\u8bed\u97f3\u5907\u5fd8\u5f55",
-      "body": "\u89d2\u8272 B\u7559\u4e0b\u4e86\u4e00\u6bb5\u8bed\u97f3\u3002"
-    },
-    "E-006": {
-      "time": "23:40",
-      "title": "\u65e5\u5386\u7a7a\u767d\u533a\u95f4",
-      "body": "\u4e09\u4efd\u8bb0\u5f55\u540c\u65f6\u51fa\u73b0\u7a7a\u767d\u3002"
-    },
-    "E-007": {
-      "time": "00:02",
-      "title": "\u4e09\u4eba\u7fa4\u804a",
-      "body": "\u4e09\u4e2a\u4eba\u540c\u65f6\u5728\u7ebf\u3002"
-    },
-    "E-008": {
-      "time": "00:17",
-      "title": "\u5df2\u5220\u9664\u6d88\u606f",
-      "body": "\u6062\u590d\u5185\u5bb9\u4e0d\u5b8c\u6574\u3002"
+      "title": "关系概览",
+      "body": "角色 A ↔ 角色 C：克制与试探\n角色 B ↔ 角色 C：直接与拉扯\n角色 A ↔ 角色 B：彼此知情的竞争关系",
+      "note": "关系性质尚未确认。"
     }
   },
   "mail": {
     "main": {
-      "title": "\u4f60\u770b\u5230\u7684\u662f\u4e09\u4e2a\u4eba",
-      "sender": "\u672a\u77e5",
+      "title": "你看到的是三个人",
+      "sender": "未知",
       "time": "00:41",
-      "body": "\u8c03\u67e5\u5458\uff1a\n\n\u5982\u679c\u4f60\u5df2\u7ecf\u6253\u5f00\u4e86\u8fd9\u5c01\u90ae\u4ef6\uff0c\u8bf4\u660e\u4f60\u81f3\u5c11\u627e\u5230\u4e86\u7b2c\u4e00\u5f20\u7167\u7247\u3002\n\n\u4e0d\u8981\u53ea\u770b\u4ed6\u4eec\u5355\u72ec\u7559\u4e0b\u7684\u4e1c\u897f\u3002\u628a\u4e09\u4efd\u8bb0\u5f55\u653e\u5728\u4e00\u8d77\u3002\u5c24\u5176\u6ce8\u610f23:40\u4e4b\u540e\u53d1\u751f\u7684\u4e8b\u3002\n\n\u4f60\u770b\u5230\u7684\u662f\u4e09\u4e2a\u4eba\uff0c\u4e0d\u662f\u4e24\u4e2a\u4eba\u3002\n\n\u8fd8\u6709\u4e00\u4ef6\u4e8b\u2014\u2014\u4e0d\u8981\u6025\u7740\u66ff\u4ed6\u4eec\u505a\u51b3\u5b9a\u3002",
-      "attachment": "\u4e09\u4efd\u6587\u4ef6 / \u4e00\u6bb5\u635f\u574f\u89c6\u9891",
+      "body": "调查员：\n\n如果你已经打开了这封邮件，说明你至少找到了第一张照片。\n\n不要只看他们单独留下的东西。把三份记录放在一起。尤其注意23:40之后发生的事。\n\n你看到的是三个人，不是两个人。\n\n还有一件事——不要急着替他们做决定。",
+      "attachment": "三份文件 / 一段损坏视频",
       "inboxTitle": "You are looking at three people"
     }
   },
   "modules": {
     "names": {
-      "evidence": "\u8bc1\u636e",
-      "subjects": "\u4eba\u7269\u6863\u6848",
-      "timeline": "\u65f6\u95f4\u7ebf",
-      "mail": "\u533f\u540d\u90ae\u4ef6",
-      "devices": "\u8bbe\u5907",
-      "report": "\u4f60\u51b3\u5b9a\u6700\u7ec8\u62a5\u9053\uff1f",
-      "board": "\u8bc1\u636e\u5173\u8054\u677f",
-      "progress14": "\u8c03\u67e5\u8fdb\u5ea6",
-      "explorer": "\u6587\u4ef6\u8d44\u6e90\u7ba1\u7406\u5668",
-      "vault": "\u52a0\u5bc6\u6863\u6848",
-      "trash": "\u56de\u6536\u7ad9",
-      "logs": "\u4e8b\u4ef6\u67e5\u770b\u5668",
-      "chapters20": "\u8c03\u67e5\u7ae0\u8282",
-      "collection20": "\u7ed3\u5c40\u6536\u85cf\u9986",
-      "settings20": "\u58f0\u97f3\u4e0e\u5b58\u6863",
-      "start": "\u5f00\u59cb"
+      "evidence": "证据",
+      "subjects": "人物档案",
+      "mail": "匿名邮件",
+      "devices": "设备",
+      "report": "你决定最终报道？",
+      "explorer": "文件资源管理器",
+      "vault": "加密档案",
+      "trash": "回收站",
+      "collection20": "结局收藏馆",
+      "settings20": "声音与存档",
+      "start": "开始"
     }
-  }
+  },
+  "story": [
+    {
+      "id": "E-010",
+      "stage": 0,
+      "device": "金道勋",
+      "title": "旧照片",
+      "body": "练习结束后，韩振总是最后一个出来。金道勋把另一份晚餐留在门口。韩振：你怎么还没走？\n金道勋：等你。",
+      "image": "e010-old-photo.jpeg"
+    },
+    {
+      "id": "E-002",
+      "stage": 0,
+      "device": "金道勋",
+      "title": "没有说出口的话",
+      "body": "韩振：你以后谈恋爱了还会对我这么好吗？\n金道勋：怎么突然问这个\n韩振：就是问问啊ㅋㅋㅋ\n金道勋：想那么多干嘛"
+    },
+    {
+      "id": "E-003",
+      "stage": 0,
+      "device": "韩振",
+      "title": "习惯",
+      "body": "韩振：外套先借我一下。\n金道勋：拿去吧，不用还那么急。\n韩振：明天一起吃饭？\n金道勋：当然。",
+      "image": "e003-jacket.jpeg"
+    },
+    {
+      "id": "room",
+      "stage": 0,
+      "device": "韩振",
+      "title": "宿舍调整",
+      "body": "李炅潣：哥 以后我们一个房间了\n韩振：知道啦ㅋㅋㅋ"
+    },
+    {
+      "id": "E-004",
+      "stage": 1,
+      "device": "李炅潣",
+      "title": "室友日常",
+      "body": "李炅潣：哥几点睡？\n韩振：不一定诶\n李炅潣：打游戏会吵到你吗\n韩振：没事ㅋㅋㅋ\n几周后\n李炅潣：什么时候回来？给你留了吃的。\n韩振：快了 爱你ㅎㅎ"
+    },
+    {
+      "id": "care1",
+      "stage": 1,
+      "device": "金道勋",
+      "title": "22:16",
+      "body": "金道勋：韩振今天好像不太舒服\n金道勋：你回去帮我看看他\n李炅潣：好 哥放心吧ㅋㅋ\n金道勋：谢了"
+    },
+    {
+      "id": "E-009",
+      "stage": 1,
+      "device": "李炅潣",
+      "title": "收藏相册",
+      "body": "他后来总是坐到我旁边听歌。耳机分给他一只，他靠过来的时候，我开始希望电影不要结束。",
+      "image": "e009-gallery.png"
+    },
+    {
+      "id": "E-005",
+      "stage": 1,
+      "device": "李炅潣",
+      "title": "一个问题",
+      "body": "李炅潣：哥 你跟金道勋在一起了吗\n韩振：啊？没有啊\n李炅潣：那就好\n韩振：什么啊ㅋㅋㅋ"
+    },
+    {
+      "id": "E-006",
+      "stage": 2,
+      "device": "金道勋",
+      "title": "取消的约定",
+      "body": "金道勋：晚上一起出去吗\n韩振：今天可能不行诶\n金道勋：怎么了\n韩振：已经有约了"
+    },
+    {
+      "id": "date",
+      "stage": 2,
+      "device": "李炅潣",
+      "title": "今晚",
+      "body": "李炅潣：哥 晚上去吃那个吗\n韩振：好啊\n李炅潣：那我等你\n韩振：好ㅎㅎ"
+    },
+    {
+      "id": "E-001",
+      "stage": 2,
+      "device": "韩振",
+      "title": "两杯饮料",
+      "body": "聚餐时李炅潣递来韩振习惯喝的饮料，两人聊起上次出去的事。金道勋坐在旁边，没有接话。",
+      "image": "e001-drinks.jpeg"
+    },
+    {
+      "id": "care2",
+      "stage": 2,
+      "device": "金道勋",
+      "title": "23:08",
+      "body": "金道勋：韩振还没睡吗\n李炅潣：刚睡着\n金道勋：他今天心情不太好？\n李炅潣：嗯 刚刚陪他聊了一会儿 已经没事了\n23:15\n金道勋：嗯"
+    },
+    {
+      "id": "E-007",
+      "stage": 2,
+      "device": "韩振",
+      "title": "已读",
+      "body": "金道勋：你最近跟他关系挺好的\n韩振：怎么突然说这个\n金道勋：没什么\n23:47\n金道勋：以前这些事你都会先告诉我的\n韩振：那你想让我怎么做\n已读"
+    },
+    {
+      "id": "care3",
+      "stage": 2,
+      "device": "李炅潣",
+      "title": "00:24",
+      "body": "金道勋：他最近睡得不好 你多注意一下\n李炅潣：我知道\n金道勋：那就好\n李炅潣：哥 其实你不用每次都特意跟我说 我自己也会照顾他的"
+    },
+    {
+      "id": "confessB",
+      "stage": 3,
+      "device": "李炅潣",
+      "title": "电影暂停",
+      "body": "韩振收到金道勋的消息，起身准备出门。李炅潣按下暂停。\n李炅潣：你就这么喜欢他吗？那我呢？哥，你真的一点都没感觉到吗？\n韩振没有立即回答。那晚两人仍在同一个房间，却没有再继续电影。"
+    },
+    {
+      "id": "E-008",
+      "stage": 3,
+      "device": "电脑",
+      "title": "未发送的消息",
+      "body": "我本来以为不用说，你也会知道。可是现在好像不说就真的来不及了。"
+    },
+    {
+      "id": "confessA",
+      "stage": 3,
+      "device": "韩振",
+      "title": "迟来的回答",
+      "body": "韩振主动告诉金道勋室友的告白。\n金道勋：所以你怎么回答他的？\n韩振：我还没想好。\n金道勋：这有什么需要想的？你喜欢他？那我呢？\n韩振：可是你为什么现在才告诉我？"
+    },
+    {
+      "id": "sweet",
+      "stage": 3,
+      "device": "韩振",
+      "title": "两份约定",
+      "body": "我还是想和道勋出去吃饭，也想回房间和炅潣看完那部电影。为什么一定要把其中一件事取消？"
+    },
+    {
+      "id": "clash",
+      "stage": 3,
+      "device": "电脑",
+      "title": "那次争执",
+      "body": "一次私人约会被打断，三人在外面碰面。\n金道勋：你明明知道我喜欢他。\n李炅潣：哥，你们又没有在一起。\n金道勋：这是我跟他的事。\n李炅潣：可是他也喜欢我。\n韩振：你们能不能不要替我说话？"
+    },
+    {
+      "id": "cold",
+      "stage": 3,
+      "device": "韩振",
+      "title": "安静的几天",
+      "body": "晚安消息停了。金道勋仍买两份饮料。宿舍里，韩振戴着耳机坐在自己的床上。\n韩振：我不是不喜欢他们。我只是不喜欢现在这样。\n备忘：23:40，他们终于把话说开了。"
+    },
+    {
+      "id": "talk",
+      "stage": 4,
+      "device": "电脑",
+      "title": "23:40",
+      "body": "金道勋：你会放弃吗？\n李炅潣：不会。哥会吗？\n金道勋：不会。\n李炅潣：那我们总不能一直这样吧。"
+    },
+    {
+      "id": "E-011",
+      "stage": 4,
+      "device": "韩振",
+      "title": "重新开始的约定",
+      "body": "先分别见面，再一起吃饭。韩振主动发出邀请。两个人同时夹菜，他看着堆满的盘子：你们都停一下。",
+      "image": "e011-schedule.jpeg"
+    },
+    {
+      "id": "group",
+      "stage": 4,
+      "device": "韩振",
+      "title": "三人群聊",
+      "body": "00:13\n金道勋：他睡了？\n李炅潣：刚睡着\n金道勋：空调别开那么低\n李炅潣：知道了哥\n次日\n韩振：你们俩好吵"
+    },
+    {
+      "id": "exposure",
+      "stage": 5,
+      "device": "电脑",
+      "title": "报道之后",
+      "body": "李炅潣：现在大家都觉得你们在谈恋爱了。\n金道勋：那又怎么样？\n李炅潣：没怎么样。\n韩振：你们又来了。\n好不容易形成的平衡，又被外面的声音打乱。"
+    }
+  ],
+  "endingV3": {
+    "A": "报道发布后，外界只谈论金道勋与韩振。李炅潣没有出现在报道里，却仍然出现在韩振的生活里。",
+    "B": "新的报道改变了舆论方向。金道勋看着屏幕，想起那些没有被写进新闻的年月。",
+    "C": "三个人的名字同时出现在报道中。他们关掉手机，决定先把彼此的话听完。",
+    "D": "草稿没有发布。窗外的天渐渐亮了，三个人的故事仍在继续。",
+    "hidden": "夜里，电影播到一半。韩振把零食推到两人中间。金道勋问要不要换一部，李炅潣说先看完吧。韩振笑了。没有镜头，没有标题。\n你看到了很多。\n但那并不是他们的全部。"
+  },
+  "mailV3": [
+    "你应该会对这些照片感兴趣。",
+    "看来他们并不打算回应。\n我这里还有一些东西。",
+    "这是最后一份了。"
+  ]
 }
