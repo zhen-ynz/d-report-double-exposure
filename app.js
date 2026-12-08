@@ -163,3 +163,21 @@ const record368=record;record=function(id){record368(id);if(id!=='E-008'||viewed
 
 // Resume background music when a playing story media element is removed by navigation.
 new MutationObserver(()=>{if(resume36&&!document.querySelector('#audio34,#finalVideo')){resume36=false;play36(track36)}}).observe(document.body,{childList:true,subtree:true});
+
+// V3.6.11: independent, four-route ending collection.
+const galleryKeys3611=['A','B','C','hidden'];
+const galleryStorage3611='dr_ending_collection_3611';
+function validGallery3611(v){return Array.isArray(v)?v.filter(k=>galleryKeys3611.includes(k)):[]}
+function readGallery3611(){try{return validGallery3611(JSON.parse(localStorage.getItem(galleryStorage3611)||'[]'))}catch{return []}}
+function syncGallery3611(add){st.collection=[...new Set([...readGallery3611(),...validGallery3611(st.collection),...validGallery3611(add)])];try{localStorage.setItem(galleryStorage3611,JSON.stringify(st.collection))}catch{};save()}
+// Recover only routes evidenced by the existing save, never invent completions.
+syncGallery3611([st.ending,st.tail361,st.published363?.route,...(st.deleted&&st.ending==='D'?['hidden']:[])]);
+const ending3611base=ending;
+ending=function(k){if(k==='D'){if(!st.video)return;st.ending='D';st.tail361='';st.deleted=false;save();close();screen('desktop');refresh33();return win('未刊登草稿','<p>报道尚未发布，草稿已保留。</p>'+btn('返回工作台','close'))}if(k==='hidden'){if(st.ending!=='D'||!st.deleted)return;syncGallery3611(['hidden']);return ending3611base(k)}if(!['A','B','C'].includes(k)||!st.video||!eligible361(k))return;syncGallery3611([k]);return ending3611base(k)};
+const finish3611base=tailFinish361;
+tailFinish361=function(){syncGallery3611([st.tail361]);return finish3611base()};
+const panel3611base=panel;
+panel=function(k){if(k!=='collection20')return panel3611base(k);if(viewed33&&leave33())return;syncGallery3611([]);st.seenEnd33=[...st.collection];save();refresh33();let n=st.collection.length;return win('结局收藏馆',`<section class="gallery3611"><header><small>ENDING ARCHIVE</small><h2>结局收藏</h2><p>已收藏 ${n} / 4</p><div class="galleryProgress3611"><i style="width:${n*25}%"></i></div></header><div class="galleryGrid3611">${galleryKeys3611.map((k,i)=>{let open=st.collection.includes(k);return `<button class="galleryCard3611 ${open?'collected3611':'locked3611'}" ${open?'data-v="gallery3611:'+k+'"':'disabled'}><small>${k==='hidden'?'EXTRA':String(i+1).padStart(2,'0')}</small><span class="gallerySymbol3611">${open?'✓':'◇'}</span><b>${open?esc(endNames33[k]):'？？？'}</b><span>${open?'已收藏 · 点击回顾':'未解锁'}</span></button>`}).join('')}</div>${st.video?btn('返回最终报道前','retry361'):''}${back()}</section>`)};
+const act3611base=act;
+act=function(a){if(a.startsWith('gallery3611:')){let k=a.split(':')[1];syncGallery3611([]);if(!st.collection.includes(k))return;if(k==='hidden')return win('未被拍下的画面',`<p class="v3text">${txt(c.endingV3?.hidden||'你看到了很多。\n但那并不是他们的全部。')}</p>${btn('返回收藏馆','panel:collection20')}`);return win(endNames33[k],`<p class="v3text">${txt(c.tailVoices361?.[k]??endVoice361[k])}</p>${btn('回顾后日谈','review36:'+k)}${btn('返回收藏馆','panel:collection20')}`)}if(a==='reset'||a==='retry361'||a==='retry36')syncGallery3611([]);return act3611base(a)};
+refresh33();
